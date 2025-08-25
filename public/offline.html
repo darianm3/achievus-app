@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wenze - Offline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            opacity: 0.5;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            opacity: 0.8;
+            margin-bottom: 32px;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+        
+        .button:hover {
+            opacity: 0.9;
+        }
+        
+        .offline-actions {
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .offline-actions h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+        
+        .action-list {
+            text-align: left;
+            list-style: none;
+        }
+        
+        .action-list li {
+            padding: 8px 0;
+            opacity: 0.7;
+        }
+        
+        .action-list li:before {
+            content: "✓ ";
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 16.5L5 13l3.5-3.5"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.37 0 2.68-.28 3.87-.78"/>
+            <path d="M16 8l6 6-6 6"/>
+        </svg>
+        
+        <h1>You're Offline</h1>
+        <p>No internet connection detected. Some features may be limited, but your data is saved locally and will sync when you're back online.</p>
+        
+        <button class="button" onclick="window.location.reload()">Try Again</button>
+        
+        <div class="offline-actions">
+            <h2>What you can still do:</h2>
+            <ul class="action-list">
+                <li>View your cached goals and milestones</li>
+                <li>Review recent activities</li>
+                <li>Access recent conversations</li>
+                <li>Data will sync when reconnected</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Check for connection periodically
+        setInterval(() => {
+            fetch('/api/health')
+                .then(() => {
+                    // Connection restored, reload the page
+                    window.location.reload();
+                })
+                .catch(() => {
+                    // Still offline
+                });
+        }, 5000);
+        
+        // Listen for online event
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>
